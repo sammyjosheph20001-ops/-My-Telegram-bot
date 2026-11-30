@@ -314,11 +314,22 @@ async def deleteprofile(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("ðï¸ Your profile has been deleted." if cur.rowcount else "You do not have a saved profile.")
 
 async def reset(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    keyboard = [[
+        InlineKeyboardButton(
+            "🔐 Reset Instagram Password",
+            url="https://www.instagram.com/accounts/password/reset/"
+        )
+    ]]
+
     await update.message.reply_text(
-        "🔐 INSTAGRAM PASSWORD RESET\n\n"
-        "Use Instagram's official recovery page:\n"
-        "https://www.instagram.com/accounts/password/reset/\n\n"
-        "Enter your own account details there to request a reset link."
+        "🔐 INSTAGRAM PASSWORD RECOVERY\n\n"
+        "1. Tap the button below.\n"
+        "2. Enter your Instagram username or email.\n"
+        "3. Instagram will send a recovery link to your "
+        "registered email or phone.\n"
+        "4. Open that link to create a new password.\n\n"
+        "Your password is changed securely through Instagram.",
+        reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
 
