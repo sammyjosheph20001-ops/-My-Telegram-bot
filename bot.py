@@ -313,7 +313,22 @@ async def deleteprofile(update: Update, context: ContextTypes.DEFAULT_TYPE):
     conn.close()
     await update.message.reply_text("ðï¸ Your profile has been deleted." if cur.rowcount else "You do not have a saved profile.")
 
+async def reset(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🔐 INSTAGRAM PASSWORD RESET\n\n"
+        "Use Instagram's official recovery page:\n"
+        "https://www.instagram.com/accounts/password/reset/\n\n"
+        "Enter your own account details there to request a reset link."
+    )
 
+
+async def recover(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "📩 ACCOUNT RECOVERY\n\n"
+        "Visit Instagram's official recovery page:\n"
+        "https://www.instagram.com/accounts/password/reset/\n\n"
+        "Follow Instagram's verification instructions."
+    )
 def main():
     if not TOKEN:
         raise RuntimeError("Set TELEGRAM_BOT_TOKEN in your environment.")
@@ -324,7 +339,9 @@ def main():
         ("groups", groups), ("register", register), ("addprofile", addprofile),
         ("myprofile", myprofile), ("lookup", lookup),
         ("deleteprofile", deleteprofile),
-    ]
+    ("reset", reset),
+("recover", recover),
+        ]
     for command, handler in handlers:
         app.add_handler(CommandHandler(command, handler))
     app.run_polling()
